@@ -2,6 +2,7 @@
 #include "FightSimulator.h"
 #include <cstdlib>
 #include <iostream>
+#include "Fight.h"
 
 using namespace std;
 
