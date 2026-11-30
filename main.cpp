@@ -163,6 +163,13 @@ FighterStats buildFighterStats(const Fighter& fighter) {
     stats.grappling = fighter.getGrappling();
     stats.defense = fighter.getDefense();
     stats.stamina = fighter.getStamina();
+    stats.name = fighter.getName();
+
+    if (dynamic_cast<const Striker*>(&fighter)) {
+        stats.strikeChance = 90;
+    } else if (dynamic_cast<const Grappler*>(&fighter)) {
+        stats.strikeChance = 60;
+    }
     return stats;
 }
 

@@ -2,6 +2,8 @@
 #ifndef FIGHT_SIMULATOR_H
 #define FIGHT_SIMULATOR_H
 
+#include <string>
+
 #include "Fight.h"
 
 // Temporary stats until Srijan's Fighter class is ready
@@ -10,6 +12,8 @@ struct FighterStats {
     int grappling;
     int defense;
     int stamina;
+    std::string name;
+    int strikeChance = 80;
 };
 
 class FightSimulator {

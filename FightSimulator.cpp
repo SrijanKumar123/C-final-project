@@ -43,6 +43,7 @@ void FightSimulator::simulateRound() {
         // Randomly choose who attacks
         int attacker = randomNumber(0, 1);
         int defender = 1 - attacker;
+        const FighterStats& attackerStats = fighters_[attacker];
 
         // Get the attackers ID
         int attackerId = fight_.getFighter1Id();
@@ -57,8 +58,8 @@ void FightSimulator::simulateRound() {
             stamina_[attacker] = 0;
         }
 
-        // 80% chance of striking, 20% chance of grappling
-        if (randomNumber(1, 100) <= 80) {
+        // Fighting style determines how often the attacker strikes.
+        if (randomNumber(1, 100) <= attackerStats.strikeChance) {
 
             // Calculate chance of landing the strike
             int hitChance = 50 + (fighters_[attacker].striking
@@ -86,7 +87,7 @@ void FightSimulator::simulateRound() {
 
                 health_[defender] = health_[defender] - damage;
 
-                std::cout << "Fighter " << attackerId
+                std::cout << attackerStats.name
                           << " hits for " << damage << " damage.\n";
 
                 // Check for knockout
@@ -97,7 +98,7 @@ void FightSimulator::simulateRound() {
                 }
 
             } else {
-                std::cout << "Fighter " << attackerId
+                std::cout << attackerStats.name
                           << " misses.\n";
             }
 
@@ -121,14 +122,14 @@ void FightSimulator::simulateRound() {
 
             // Determine whether submission succeeds
             if (randomNumber(1, 100) <= submissionChance) {
-                std::cout << "Fighter " << attackerId
+                std::cout << attackerStats.name
                           << " lands a submission!\n";
 
                 fight_.setResult(attackerId, "Submission");
                 return;
 
             } else {
-                std::cout << "Fighter " << attackerId
+                std::cout << attackerStats.name
                           << " fails a submission.\n";
             }
         }
