@@ -18,6 +18,7 @@ public:
                  int losses    = 0);
 
     void grapplingStrike(Fighter& opponent);
+    string getType() const override;
 
 private:
     int grapplingDamage;

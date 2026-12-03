@@ -16,6 +16,8 @@ public:
                  int wins      = 0,
                  int losses    = 0);
     void specialStrike(Fighter& opponent);
+    string getType() const override;
+
 private:
     int specialDamage;
 };

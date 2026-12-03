@@ -16,3 +16,7 @@ void Striker::specialStrike(Fighter& opponent) {
         opponent.takeDamage(specialDamage);
     }
 }
+
+string Striker::getType() const {
+    return "Striker";
+}

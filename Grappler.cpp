@@ -16,3 +16,7 @@ void Grappler::grapplingStrike(Fighter &opponent) {
         opponent.takeDamage(grapplingDamage);
     }
 }
+
+string Grappler::getType() const {
+    return "Grappler";
+}

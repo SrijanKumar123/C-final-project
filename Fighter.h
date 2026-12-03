@@ -42,6 +42,8 @@ public:
     void recoverStamina(int amount);
     bool isExhausted() const;
     virtual ~Fighter() = default;
+    virtual string getType() const;
+    double getWinPercentage() const;
 };
 #endif //C_FINAL_PROJECT_FIGHTER_H
 
