@@ -101,3 +101,15 @@ bool Fighter::isExhausted() const {
     }
     return false;
 }
+
+string Fighter::getType() const {
+    return "Regular";
+}
+
+double Fighter::getWinPercentage() const {
+    if (wins_ + losses_ == 0) {
+        return 0.0;
+    }
+    double winsPercentage = (static_cast<double>(wins_) / (wins_ + losses_)) * 100;
+    return winsPercentage;
+}

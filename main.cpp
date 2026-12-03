@@ -55,20 +55,25 @@ void displayFighters(const vector<unique_ptr<Fighter>>& fighters) {
     cout << endl << "===== AVAILABLE FIGHTERS =====" << endl;
     cout << left << setw(4) << "#"
          << setw(20) << "Name"
+         << setw(12) << "Type"
          << setw(6) << "STR"
          << setw(6) << "GRP"
          << setw(6) << "DEF"
+         << setw(12) << "Win %"
          << "Record" << endl;
-    cout << string(48, '-') << endl;
+    cout << string(75, '-') << endl;
 
     // Output Roster
     for (int i = 0; i < static_cast<int>(fighters.size()); i++) {
         const Fighter& f = *fighters[i];
         cout << left << setw(4) << (i + 1)
              << setw(20) << f.getName()
+             << setw(12) << f.getType()
              << setw(6) << f.getStriking()
              << setw(6) << f.getGrappling()
              << setw(6) << f.getDefense()
+             << setw(12) << fixed << setprecision(2)
+             << f.getWinPercentage()
              << f.getWins() << "-" << f.getLosses() << endl;
     }
 }
@@ -204,13 +209,8 @@ void runFight(vector<unique_ptr<Fighter>>& fighters, vector<Fight>& fightHistory
     // Update win/loss records and save the completed Fight to history
     int winnerId = currentFight.getWinnerId();
     bool fighter1Won = (winnerId == id1);
-
-    if (winnerId == id1) {
-        firstFighter.updateRecord(fighter1Won);
-    } else {
-        secondFighter.updateRecord(!fighter1Won);
-    }
-
+    firstFighter.updateRecord(fighter1Won);
+    secondFighter.updateRecord(!fighter1Won);
     fightHistory.push_back(currentFight);
 
     // Output Win
