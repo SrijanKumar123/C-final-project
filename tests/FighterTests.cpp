@@ -7,8 +7,6 @@
 using namespace std;
 #include <cassert>
 #include "../Fighter.h"
-#include "../Striker.h"
-#include "../Grappler.h"
 
 void testConstructor() {
     Fighter fighter("Alex Pereira", 95, 90, 89);
