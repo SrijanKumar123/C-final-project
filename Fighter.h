@@ -43,6 +43,7 @@ public:
     bool isExhausted() const;
     virtual ~Fighter() = default;
     virtual string getType() const;
+    virtual string toSaveString() const;
     double getWinPercentage() const;
 };
 #endif //C_FINAL_PROJECT_FIGHTER_H

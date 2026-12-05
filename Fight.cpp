@@ -47,3 +47,13 @@ void Fight::displayResult() const {
     std::cout << "Result: " << result_ << std::endl;
     std::cout << "Round: " << round_ << std::endl;
 }
+
+string Fight::toSaveString() const {
+    const string DELIMITER = "|";
+
+    return to_string(fighter1Id_) + DELIMITER
+         + to_string(fighter2Id_) + DELIMITER
+         + to_string(round_) + DELIMITER
+         + to_string(winnerId_) + DELIMITER
+         + result_;
+}
