@@ -18,6 +18,8 @@ add_executable(C_final_project
         Grappler.h
         SaveManager.cpp
         SaveManager.h
+        GameManager.cpp
+        GameManager.h
 )
 
 add_executable(FighterTests
