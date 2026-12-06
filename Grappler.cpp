@@ -20,3 +20,7 @@ void Grappler::grapplingStrike(Fighter &opponent) {
 string Grappler::getType() const {
     return "Grappler";
 }
+
+int Grappler::getStrikeChance() const {
+    return GRAPPLER_STRIKE_CHANCE;
+}

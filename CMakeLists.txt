@@ -16,6 +16,10 @@ add_executable(C_final_project
         Striker.h
         Grappler.cpp
         Grappler.h
+        SaveManager.cpp
+        SaveManager.h
+        GameManager.cpp
+        GameManager.h
 )
 
 add_executable(FighterTests
@@ -34,5 +38,15 @@ add_executable(StrikerTests
 add_executable(GrapplerTests
         tests/GrapplerTests.cpp
         Fighter.cpp
+        Grappler.cpp
+)
+
+add_executable(SaveManagerTests
+        tests/SaveManagerTests.cpp
+        SaveManager.cpp
+        SaveManager.h
+        Fight.cpp
+        Fighter.cpp
+        Striker.cpp
         Grappler.cpp
 )

@@ -23,10 +23,10 @@ public:
     int getRound() const;
     int getWinnerId() const;
     string getResult() const;
+    string toSaveString() const;
 
     void nextRound();
     void setResult(int winnerId, string result);
-    void displayResult() const;
 };
 
 #endif

@@ -19,8 +19,10 @@ public:
 
     void grapplingStrike(Fighter& opponent);
     string getType() const override;
+    int getStrikeChance() const override;
 
 private:
     int grapplingDamage;
+    static constexpr int GRAPPLER_STRIKE_CHANCE = 60;
 };
 #endif //C_FINAL_PROJECT_GRAPPLER_H

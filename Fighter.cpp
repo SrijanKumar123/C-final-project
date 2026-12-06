@@ -106,6 +106,21 @@ string Fighter::getType() const {
     return "Regular";
 }
 
+int Fighter::getStrikeChance() const {
+    return DEFAULT_STRIKE_CHANCE;
+}
+
+string Fighter::toSaveString() const {
+    const string DELIMITER = "|";
+    return getType() + DELIMITER
+        + name_ + DELIMITER
+        + to_string(striking_) + DELIMITER
+        + to_string(grappling_) + DELIMITER
+        + to_string(defense_) + DELIMITER
+        + to_string(wins_) + DELIMITER
+        + to_string(losses_);
+}
+
 double Fighter::getWinPercentage() const {
     if (wins_ + losses_ == 0) {
         return 0.0;
