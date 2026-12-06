@@ -24,6 +24,8 @@ public:
         const vector<Fight>& fightHistory);
     static bool loadSaveFile(const string& fileName, vector<unique_ptr<Fighter>>& fighters,
         vector<Fight>& fightHistory);
+    static string formatFilePath(const string& input);
+    static string getAbsolutePath(const string& filePath);
 
 private:
     static constexpr char DELIMITER = '|';
@@ -53,6 +55,7 @@ private:
 
     inline static const string FIGHTERS_HEADER = "[FIGHTERS]";
     inline static const string HISTORY_HEADER = "[HISTORY]";
+    inline static const string DEFAULT_EXTENSION = ".txt";
     inline static const string INVALID_FILENAME_CHARS = "<>:\"/\\|?*";
 
     static vector<string> splitLine(const string& line, char delimiter);

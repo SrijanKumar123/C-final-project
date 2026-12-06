@@ -229,3 +229,41 @@ bool SaveManager::loadSaveFile(const string& fileName, vector<unique_ptr<Fighter
     fightHistory = std::move(tempHistory);  // I had to add the std:: prefixes here since warning for #Algo confliction
     return true;
 }
+
+string SaveManager::formatFilePath(const string& input) {
+    int start = 0;
+    int end = input.length() - 1;
+
+    while (start <= end && (input[start] == ' ' || input[start] == '\t')) {
+        start++;
+    }
+    while (end >= start && (input[end] == ' ' || input[end] == '\t')) {
+        end--;
+    }
+
+    if (start > end) {
+        return "";
+    }
+
+    string trimmed = input.substr(start, end - start + 1);
+
+    // Strip surrounding quotes if pasted
+    if (trimmed.length() >= 2 && trimmed.front() == '"' && trimmed.back() == '"') {
+        trimmed = trimmed.substr(1, trimmed.length() - 2);
+    }
+
+    if (trimmed.empty()) {
+        return "";
+    }
+
+    filesystem::path targetPath(trimmed);
+    if (!targetPath.filename().empty() && !targetPath.has_extension()) {
+        targetPath += DEFAULT_EXTENSION;
+    }
+
+    return targetPath.string();
+}
+
+string SaveManager::getAbsolutePath(const string& filePath) {
+    return filesystem::absolute(filePath).string();
+}
