@@ -48,24 +48,40 @@ void GameManager::clearBadInput() {
 
 int GameManager::getValidNumber(const string& prompt, int minVal, int maxVal) {
     int value = 0;
+    bool valid = false;
 
-    while (true) {
+    while (!valid) {
         cout << prompt;
 
-        if (!(cin >> value)) {
+        string input;
+        getline(cin, input);
+
+        bool isDigits = !input.empty();
+        for (char c : input) {
+            if (c < '0' || c > '9') {
+                isDigits = false;
+            }
+        }
+
+        if (!isDigits) {
             cout << "Error: Please enter a valid number." << endl;
-            clearBadInput();
-            continue;
+        } else {
+            try {
+                value = stoi(input);
+                if (value < minVal || value > maxVal) {
+                    cout << "Invalid choice. Please enter a number between "
+                         << minVal << " and " << maxVal << "." << endl;
+                } else {
+                    valid = true;
+                }
+            } catch (const out_of_range&) {
+                cout << "Invalid choice. Please enter a number between "
+                     << minVal << " and " << maxVal << "." << endl;
+            }
         }
-
-        if (value < minVal || value > maxVal) {
-            cout << "Invalid choice. Please enter a number between "
-                 << minVal << " and " << maxVal << "." << endl;
-            continue;
-        }
-
-        return value;
     }
+
+    return value;
 }
 
 string GameManager::promptFilePath(const string& action) {
