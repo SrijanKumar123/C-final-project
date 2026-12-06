@@ -70,13 +70,21 @@ If the project was built using CLion's default Debug configuration, run:
 
 The program should be run from the root directory of the repository to ensure that any relative file paths are resolved correctly.
 
+-----------------------------------------------------------
 TODO: 
-- Need to add Tests
-- Change 'Fighter1' in Round Details to instead be Fight NAME !!
-- Append LOSSES to Fighter's record  (wins already seem to do so)!
+- Finish Documentation (Comments)
+- Remove Magic Numbers ✅
+- Need to add Tests ✅
+- Change 'Fighter1' in Round Details to instead be Fight NAME !! ✅
+- Append LOSSES to Fighter's record  (wins already seem to do so)! ✅
 
 - Finalize README at end
+- pull out Saving functions into separate Managers, break up MAIN ✅
+- Potential for a Game Manager to isolate running loop methods ✅
+- Add Possible virtual dispatch print() to derived Fighter classes ?!  ✅
 
-Possible FUTURE Expansions (if time allows): 
+-----------------------------------------------------------
+Possible FUTURE Expansions (if time allows) [add to Presentation]:
 - Allow Custom Fighters to be created from Menu
-- Add Possible virtual dispatch print() to derived Fighter classes ?!
+- Learn how to write out to a .csv FILE FORMAT instead of .txt
+- Add in a 2v2 FIGHT MODE !!
