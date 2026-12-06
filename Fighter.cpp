@@ -106,6 +106,10 @@ string Fighter::getType() const {
     return "Regular";
 }
 
+int Fighter::getStrikeChance() const {
+    return DEFAULT_STRIKE_CHANCE;
+}
+
 string Fighter::toSaveString() const {
     const string DELIMITER = "|";
     return getType() + DELIMITER

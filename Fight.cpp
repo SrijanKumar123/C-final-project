@@ -41,13 +41,6 @@ void Fight::setResult(int winnerId, std::string result) {
     result_ = result;
 }
 
-// Print the result
-void Fight::displayResult() const {
-    std::cout << "Winner: Fighter " << winnerId_ << std::endl;
-    std::cout << "Result: " << result_ << std::endl;
-    std::cout << "Round: " << round_ << std::endl;
-}
-
 string Fight::toSaveString() const {
     const string DELIMITER = "|";
 

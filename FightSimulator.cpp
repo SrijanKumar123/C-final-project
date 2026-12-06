@@ -3,33 +3,24 @@
 #include <cstdlib>
 #include <iostream>
 
+using namespace std;
+
 // Constructor
-FightSimulator::FightSimulator(Fight& fight, FighterStats fighter1,
-                               FighterStats fighter2, int maxRounds)
-    : fight_(fight) {
-
-    fighters_[0] = fighter1;
-    fighters_[1] = fighter2;
-    maxRounds_ = maxRounds;
-
-    health_[0] = 100;
-    health_[1] = 100;
-
-    stamina_[0] = fighter1.stamina;
-    stamina_[1] = fighter2.stamina;
-}
+FightSimulator::FightSimulator(Fight& fight, Fighter& fighter1, Fighter& fighter2, int maxRounds)
+        : fight_(fight), fighters_{&fighter1, &fighter2}, maxRounds_(maxRounds) {}
 
 // Generate a random number
 int FightSimulator::randomNumber(int lowest, int highest) {
-    return lowest + std::rand() % (highest - lowest + 1);
+    return lowest + rand() % (highest - lowest + 1);
 }
 
 // Calculate damage from a strike
 int FightSimulator::calculateDamage(int striking, int defense) {
-    int damage = striking / 10 - defense / 20 + randomNumber(-2, 2);
+    int damage = striking / STRIKING_DIVISOR - defense / DEFENSE_DIVISOR
+                            + randomNumber(-DAMAGE_VARIANCE, DAMAGE_VARIANCE);
 
-    if (damage < 1) {
-        damage = 1;
+    if (damage < MIN_DAMAGE) {
+        damage = MIN_DAMAGE;
     }
 
     return damage;
@@ -38,99 +29,83 @@ int FightSimulator::calculateDamage(int striking, int defense) {
 
 void FightSimulator::simulateRound() {
     // Each round has 10 exchanges
-    for (int exchange = 1; exchange <= 10; exchange++) {
-
+    for (int exchange = 1; exchange <= EXCHANGES_PER_ROUND && fight_.getWinnerId() == NO_WINNER; exchange++) {
         // Randomly choose who attacks
-        int attacker = randomNumber(0, 1);
-        int defender = 1 - attacker;
-        const FighterStats& attackerStats = fighters_[attacker];
+        int attackerIndex = randomNumber(0, 1);
+        int defenderIndex = 1 - attackerIndex;
+
+        Fighter& attacker = *fighters_[attackerIndex];
+        Fighter& defender = *fighters_[defenderIndex];
 
         // Get the attackers ID
         int attackerId = fight_.getFighter1Id();
-        if (attacker == 1) {
+        if (attackerIndex == 1) {
             attackerId = fight_.getFighter2Id();
         }
 
         // Attacking costs 5 stamina
-        stamina_[attacker] = stamina_[attacker] - 5;
-
-        if (stamina_[attacker] < 0) {
-            stamina_[attacker] = 0;
-        }
+        attacker.useStamina(ATTACK_STAMINA_COST);
 
         // Fighting style determines how often the attacker strikes.
-        if (randomNumber(1, 100) <= attackerStats.strikeChance) {
+        // Polymorphic getStrikeChance() determines striking vs. grappling tendency
+        if (randomNumber(PERCENT_MIN, PERCENT_MAX) <= attacker.getStrikeChance()) {
 
             // Calculate chance of landing the strike
-            int hitChance = 50 + (fighters_[attacker].striking
-                            - fighters_[defender].defense) / 2;
+            int hitChance = BASE_HIT_CHANCE
+                          + (attacker.getStriking() - defender.getDefense()) / HIT_STAT_DIVISOR;
 
             // Low stamina makes striking harder
-            if (stamina_[attacker] < 25) {
-                hitChance = hitChance - 20;
+            if (attacker.getStamina() < LOW_STAMINA_THRESHOLD) {
+                hitChance -= LOW_STAMINA_HIT_PENALTY;
             }
 
             // Keep hit chance between 10% and 90%
-            if (hitChance < 10) {
-                hitChance = 10;
+            if (hitChance < MIN_HIT_CHANCE) {
+                hitChance = MIN_HIT_CHANCE;
             }
-            if (hitChance > 90) {
-                hitChance = 90;
+            if (hitChance > MAX_HIT_CHANCE) {
+                hitChance = MAX_HIT_CHANCE;
             }
 
             // Determine whether the strike lands
-            if (randomNumber(1, 100) <= hitChance) {
+            if (randomNumber(PERCENT_MIN, PERCENT_MAX) <= hitChance) {
+                int damage = calculateDamage(attacker.getStriking(), defender.getDefense());
+                defender.takeDamage(damage);
 
-                int damage = calculateDamage(
-                    fighters_[attacker].striking,
-                    fighters_[defender].defense);
+                cout << attacker.getName() << " hits for " << damage << " damage." << endl;
 
-                health_[defender] = health_[defender] - damage;
-
-                std::cout << attackerStats.name
-                          << " hits for " << damage << " damage.\n";
-
-                // Check for knockout
-                if (health_[defender] <= 0) {
-                    health_[defender] = 0;
+                // Check for Knockout
+                if (defender.knockedOut()) {
                     fight_.setResult(attackerId, "KO");
-                    return;
                 }
-
             } else {
-                std::cout << attackerStats.name
-                          << " misses.\n";
+                cout << attacker.getName() << " misses." << endl;
             }
 
         } else {
             // Grappling / submission attempt
-            int submissionChance = 5 + (fighters_[attacker].grappling
-                                   - fighters_[defender].defense) / 4;
+            int submissionChance = BASE_SUBMISSION_CHANCE
+                                 + (attacker.getGrappling() - defender.getDefense()) / SUBMISSION_STAT_DIVISOR;
 
             // Low stamina reduces submission chance
-            if (stamina_[attacker] < 25) {
-                submissionChance = submissionChance / 2;
+            if (attacker.getStamina() < LOW_STAMINA_THRESHOLD) {
+                submissionChance /= 2;
             }
 
-            // Keep submission chance between 1% and 30%
-            if (submissionChance < 1) {
-                submissionChance = 1;
+            // between 1 and 30%
+            if (submissionChance < MIN_SUBMISSION_CHANCE) {
+                submissionChance = MIN_SUBMISSION_CHANCE;
             }
-            if (submissionChance > 30) {
-                submissionChance = 30;
+            if (submissionChance > MAX_SUBMISSION_CHANCE) {
+                submissionChance = MAX_SUBMISSION_CHANCE;
             }
 
             // Determine whether submission succeeds
-            if (randomNumber(1, 100) <= submissionChance) {
-                std::cout << attackerStats.name
-                          << " lands a submission!\n";
-
+            if (randomNumber(PERCENT_MIN, PERCENT_MAX) <= submissionChance) {
+                cout << attacker.getName() << " lands a submission!" << endl;
                 fight_.setResult(attackerId, "Submission");
-                return;
-
             } else {
-                std::cout << attackerStats.name
-                          << " fails a submission.\n";
+                cout << attacker.getName() << " fails a submission." << endl;
             }
         }
     }
@@ -139,12 +114,12 @@ void FightSimulator::simulateRound() {
 
 int FightSimulator::determineWinner() {
     // Fighter 1 wins if they have more health
-    if (health_[0] > health_[1]) {
+    if (fighters_[0]->getHealth() > fighters_[1]->getHealth()) {
         return fight_.getFighter1Id();
     }
 
     // Fighter 2 wins if they have more health
-    if (health_[1] > health_[0]) {
+    if (fighters_[1]->getHealth() > fighters_[0]->getHealth()) {
         return fight_.getFighter2Id();
     }
 
@@ -159,34 +134,23 @@ int FightSimulator::determineWinner() {
 
 // Simulate the entire fight
 void FightSimulator::simulateFight() {
-
-    std::cout << "FIGHT START!\n";
+    cout << "FIGHT START!" << endl;
 
     // Run each round
-    for (int round = 1; round <= maxRounds_; round++) {
-
-        std::cout << "\nROUND " << fight_.getRound() << "\n";
-
+    for (int round = 1; round <= maxRounds_ && fight_.getWinnerId() == NO_WINNER; round++) {
+        cout << endl << "ROUND " << fight_.getRound() << endl;
         simulateRound();
 
-        // Stop if someone won by KO or submission
-        if (fight_.getWinnerId() != -1) {
-            break;
-        }
-
-        // Advance to the next round if needed
-        if (round < maxRounds_) {
-            fight_.nextRound();
+        if (fight_.getWinnerId() == NO_WINNER && round < maxRounds_) {
+            fight_.nextRound();  // advance
         }
     }
 
     // If nobody finished the fight, go to a decision
-    if (fight_.getWinnerId() == -1) {
+    if (fight_.getWinnerId() == NO_WINNER) {
         int winner = determineWinner();
         fight_.setResult(winner, "Decision");
     }
 
-    // Display the final result
-    std::cout << "\nFIGHT OVER!\n";
-    fight_.displayResult();
+    cout << endl << "FIGHT OVER!" << endl;
 }

@@ -10,6 +10,8 @@ using namespace std;
 
 class Fighter {
 private:
+    static constexpr int DEFAULT_STRIKE_CHANCE = 80;
+
     string name_;
     int striking_;
     int grappling_;
@@ -43,6 +45,7 @@ public:
     bool isExhausted() const;
     virtual ~Fighter() = default;
     virtual string getType() const;
+    virtual int getStrikeChance() const;
     virtual string toSaveString() const;
     double getWinPercentage() const;
 };

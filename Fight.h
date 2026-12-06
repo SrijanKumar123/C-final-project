@@ -27,7 +27,6 @@ public:
 
     void nextRound();
     void setResult(int winnerId, string result);
-    void displayResult() const;
 };
 
 #endif

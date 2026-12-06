@@ -17,9 +17,11 @@ public:
                  int losses    = 0);
     void specialStrike(Fighter& opponent);
     string getType() const override;
+    int getStrikeChance() const override;
 
 private:
     int specialDamage;
+    static constexpr int STRIKER_STRIKE_CHANCE = 90;
 };
 
 #endif //C_FINAL_PROJECT_STRIKER_H

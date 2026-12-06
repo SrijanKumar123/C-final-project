@@ -20,3 +20,7 @@ void Striker::specialStrike(Fighter& opponent) {
 string Striker::getType() const {
     return "Striker";
 }
+
+int Striker::getStrikeChance() const {
+    return STRIKER_STRIKE_CHANCE;
+}
