@@ -70,6 +70,37 @@ If the project was built using CLion's default Debug configuration, run:
 
 The program should be run from the root directory of the repository to ensure that any relative file paths are resolved correctly.
 
+## How to Use the Program
+
+1. Launch the UFC Fight Simulator.
+2. View the available options in the main menu.
+3. Start a new game or load a previously saved game.
+4. Display the available fighters and their attributes.
+5. Select two different fighters using their corresponding numbers.
+6. Select the number of rounds for the fight.
+7. Allow the simulator to determine the outcome.
+8. View the fight result, updated fighter records, rankings, and fight history.
+9. Use the Save Game option to save your current progress.
+10. Return to the main menu to simulate additional fights or exit the program.
+11. Use the Load Game option to restore previously saved progress.
+
+## Fighter Types
+
+The simulator includes 3 fighter types:
+- Fighter: A regular fighter with standard striking, grappling, and defensive attributes.
+- Striker: A specialized fighter class with a special striking attack.
+- Grappler: A specialized fighter class with a special grappling attack.
+  
+The Striker and Grappler classes inherit common attributes and functionality from the Fighter class.
+
+## Known Limitations
+
+- The simulator simplifies real-world UFC combat mechanics.
+- Fighter attributes are manually assigned rather than retrieved from live UFC statistics.
+- Fight outcomes involve randomness and may differ between simulations.
+- The program uses a text-based interface rather than a graphical user interface.
+
+
 -----------------------------------------------------------
 TODO: 
 - Finish Documentation (Comments)
