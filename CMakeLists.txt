@@ -50,3 +50,10 @@ add_executable(SaveManagerTests
         Striker.cpp
         Grappler.cpp
 )
+
+add_executable(FightSimulatorTests
+        tests/FightSimulatorTests.cpp
+        FightSimulator.cpp
+        Fighter.cpp
+        Fight.cpp
+)

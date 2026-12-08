@@ -6,7 +6,6 @@
 using namespace std;
 #include <cassert>
 #include "../Fighter.h"
-#include "../Striker.h"
 #include "../Grappler.h"
 
 void testConstructor() {

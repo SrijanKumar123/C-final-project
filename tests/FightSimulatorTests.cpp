@@ -2,6 +2,7 @@
 #include <iostream>
 
 #include "../FightSimulator.h"
+#include "../Fighter.h"
 
 namespace {
 
