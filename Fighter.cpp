@@ -46,18 +46,22 @@ int Fighter::getDefense() const {
 }
 
 void Fighter::takeDamage(int damage) {
+    // Ignore nonpositive damage.
     if (damage > 0) {
         health_ -= damage;
     }
+    // Clamp health to zero.
     if (health_ <= 0) {
         health_ = 0;
     }
 }
 
 void Fighter::useStamina(int amount) {
+    // Only positive costs consume stamina.
     if (amount > 0) {
         stamina_ -= amount;
     }
+    // Clamp stamina to zero.
     if (stamina_ <= 0) {
         stamina_ = 0;
     }
@@ -90,6 +94,7 @@ void Fighter::recoverStamina(int amount) {
     if (amount > 0) {
         stamina_ += amount;
     }
+    // Prevent recovery above full stamina.
     if (stamina_ > 100) {
         stamina_ = 100;
     }
@@ -111,6 +116,7 @@ int Fighter::getStrikeChance() const {
 }
 
 string Fighter::toSaveString() const {
+    // Store persistent fighter data in a fixed field order.
     const string DELIMITER = "|";
     return getType() + DELIMITER
         + name_ + DELIMITER
@@ -122,9 +128,11 @@ string Fighter::toSaveString() const {
 }
 
 double Fighter::getWinPercentage() const {
+    // Avoid division by zero for fighters with no recorded fights.
     if (wins_ + losses_ == 0) {
         return 0.0;
     }
+    // Convert to double before division to preserve fractional results.
     double winsPercentage = (static_cast<double>(wins_) / (wins_ + losses_)) * 100;
     return winsPercentage;
 }
