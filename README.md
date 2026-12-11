@@ -93,6 +93,14 @@ The simulator includes 3 fighter types:
   
 The Striker and Grappler classes inherit common attributes and functionality from the Fighter class.
 
+## AI Use Log
+
+| Name | Chatbot Name | How It Was Used |
+|------|--------------|-----------------|
+|Srijan|ChatGPT       | Understand unfamiliar C++ concepts, troubleshoot compilation errors, develop unit tests, and improve project documentation           |
+| Ben   |              |                 |
+| Josiah|              |                 |
+
 ## Known Limitations
 
 - The simulator simplifies real-world UFC combat mechanics.
