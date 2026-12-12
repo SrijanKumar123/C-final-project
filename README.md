@@ -95,11 +95,11 @@ The Striker and Grappler classes inherit common attributes and functionality fro
 
 ## AI Use Log
 
-| Name | Chatbot Name | How It Was Used |
-|------|--------------|-----------------|
-|Srijan|ChatGPT       | Understand unfamiliar C++ concepts, troubleshoot compilation errors, develop unit tests, and improve project documentation           |
-| Ben   |              |                 |
-| Josiah|              |                 |
+| Name | Chatbot Name | How It Was Used                                                                                                            |
+|------|--------------|----------------------------------------------------------------------------------------------------------------------------|
+|Srijan| ChatGPT      | Understand unfamiliar C++ concepts, troubleshoot compilation errors, develop unit tests, and improve project documentation |
+| Ben   | ChatGPT      | Code documentation, writing test cases, and explaining concepts that I was unfamilar with.                                 |
+| Josiah|              |                                                                                                                            |
 
 ## Known Limitations
 
