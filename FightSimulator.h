@@ -2,8 +2,6 @@
 #ifndef FIGHT_SIMULATOR_H
 #define FIGHT_SIMULATOR_H
 
-#include <string>
-
 #include "Fight.h"
 #include "Fighter.h"
 

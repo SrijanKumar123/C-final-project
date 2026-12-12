@@ -1,6 +1,7 @@
-//TODO: COMMENTS
-// Handles saving (writing out), loading, and validating UFC Fight Simulator save files.
-// Static methods for Saving/Loading so no need for an INSTANCE of this class.
+/**
+ * SaveManager class handles saving (writing out), loading, and validating UFC Fight Simulator save files.
+ * Static methods for Saving/Loading so no need for an INSTANCE of this class.
+ */
 
 #ifndef C_FINAL_PROJECT_SAVEMANAGER_H
 #define C_FINAL_PROJECT_SAVEMANAGER_H

@@ -1,6 +1,7 @@
-//
-// Created by mathewsj on 12/5/2026.
-//
+/**
+ * Game Manager header class file to indicate methods to run UFC game from MAIN.
+ * Josiah M
+ */
 
 #ifndef C_FINAL_PROJECT_GAMEMANAGER_H
 #define C_FINAL_PROJECT_GAMEMANAGER_H
@@ -9,7 +10,6 @@
 
 #include "Fight.h"
 #include "Fighter.h"
-#include "FightSimulator.h"
 
 class GameManager {
 private:
@@ -35,7 +35,6 @@ private:
 
     // Helpers
     void loadDefaultRoster();
-    static void clearBadInput();
     static int getValidNumber(const string& prompt, int minVal, int maxVal);
     static string promptFilePath(const string& action);
 
@@ -57,8 +56,8 @@ private:
     bool handleMenuChoice(int choice);
 
 public:
-    GameManager();
-    void run();
+    GameManager();  // create running instance
+    void run(); // runs game
 };
 
 #endif //C_FINAL_PROJECT_GAMEMANAGER_H

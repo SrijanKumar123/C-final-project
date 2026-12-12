@@ -120,10 +120,6 @@ bool SaveManager::parseFighterLine(const string& line, unique_ptr<Fighter>& outF
         return false;
     }
 
-    if (wins < 0 || losses < 0) {
-        return false;
-    }
-
     outFighter = createFighter(fields[TYPE_INDEX], fields[NAME_INDEX],
                                striking, grappling, defense, wins, losses);
     return outFighter != nullptr;

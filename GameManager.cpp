@@ -1,12 +1,13 @@
-
+/**
+ * Game Manager class file to implement methods to run UFC game.
+ * Josiah M
+ */
 
 #include "GameManager.h"
 
 #include <algorithm>
-#include <filesystem>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 
 #include "Grappler.h"
 #include "SaveManager.h"
@@ -14,6 +15,9 @@
 
 using namespace std;
 
+/**
+ *
+ */
 GameManager::GameManager() {
     loadDefaultRoster();
 }
@@ -29,6 +33,9 @@ void GameManager::run() {
     }
 }
 
+//// yes we are aware of the Magic Numbers here. We found it justified due to the mass amount of detail in the loaded
+///component fo the game.  This is a limitation that will hopefully be reworked in a FUTURE Addition
+///(hopefully CSV easy import/export functionality).
 void GameManager::loadDefaultRoster() {
     fighters_.clear();
     fighters_.push_back(make_unique<Striker>("Alex Pereira", 95, 90, 89));
@@ -39,11 +46,6 @@ void GameManager::loadDefaultRoster() {
     fighters_.push_back(make_unique<Grappler>("Charles Oliveira", 90, 97, 89));
     fighters_.push_back(make_unique<Striker>("Ilia Topuria", 97, 95, 95));
     fighters_.push_back(make_unique<Grappler>("Islam Makhachev", 85, 98, 95));
-}
-
-void GameManager::clearBadInput() {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
 int GameManager::getValidNumber(const string& prompt, int minVal, int maxVal) {
@@ -85,64 +87,52 @@ int GameManager::getValidNumber(const string& prompt, int minVal, int maxVal) {
 }
 
 string GameManager::promptFilePath(const string& action) {
-    // Clear leftover newline from the menu's (cin >> value) call
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string filePath;
+    bool valid = false;
 
-    while (true) {
+    while (!valid) {
         cout << "Enter filename or full path to " << action
              << " (press Enter for " << DEFAULT_SAVE_FILE << "): ";
 
         string input;
         getline(cin, input);
 
-        size_t start = input.find_first_not_of(" \t");
-        if (start == string::npos) {
-            return DEFAULT_SAVE_FILE;
-        }
-
-        size_t end = input.find_last_not_of(" \t");
-        input = input.substr(start, end - start + 1);
-
-        // Strip surrounding quotes if pasted via Windows "Copy as path"
-        if (input.size() >= 2 && input.front() == '"' && input.back() == '"') {
-            input = input.substr(1, input.size() - 2);
-        }
-
-        filesystem::path targetPath(input);
-        if (!targetPath.has_extension()) {
-            targetPath += ".txt";
-        }
-
-        if (!SaveManager::isValidFilePath(targetPath.string())) {
+        string formatted = SaveManager::formatFilePath(input);
+        if (formatted.empty()) {
+            filePath = DEFAULT_SAVE_FILE;
+            valid = true;
+        } else if (!SaveManager::isValidFilePath(formatted)) {
             cout << "Invalid filename or path. Please include a valid file name." << endl;
-            continue;
+        } else {
+            filePath = formatted;
+            valid = true;
         }
-
-        return targetPath.string();
     }
+
+    return filePath;
 }
 
 void GameManager::displayFighters() const {
     cout << endl << "===== AVAILABLE FIGHTERS =====" << endl;
-    cout << left << setw(4) << "#"
-         << setw(20) << "Name"
-         << setw(12) << "Type"
-         << setw(6) << "STR"
-         << setw(6) << "GRP"
-         << setw(6) << "DEF"
-         << setw(12) << "Win %"
+    cout << left << setw(COL_INDEX_WIDTH) << "#"
+         << setw(COL_NAME_WIDTH) << "Name"
+         << setw(COL_TYPE_WIDTH) << "Type"
+         << setw(COL_STAT_WIDTH) << "STR"
+         << setw(COL_STAT_WIDTH) << "GRP"
+         << setw(COL_STAT_WIDTH) << "DEF"
+         << setw(COL_WIN_PCT_WIDTH) << "Win %"
          << "Record" << endl;
-    cout << string(75, '-') << endl;
+    cout << string(TABLE_DIVIDER_WIDTH, '-') << endl;
 
     for (int i = 0; i < static_cast<int>(fighters_.size()); i++) {
         const Fighter& f = *fighters_[i];
-        cout << left << setw(4) << (i + 1)
-             << setw(20) << f.getName()
-             << setw(12) << f.getType()
-             << setw(6) << f.getStriking()
-             << setw(6) << f.getGrappling()
-             << setw(6) << f.getDefense()
-             << setw(12) << fixed << setprecision(2) << f.getWinPercentage()
+        cout << left << setw(COL_INDEX_WIDTH) << (i + 1)
+             << setw(COL_NAME_WIDTH) << f.getName()
+             << setw(COL_TYPE_WIDTH) << f.getType()
+             << setw(COL_STAT_WIDTH) << f.getStriking()
+             << setw(COL_STAT_WIDTH) << f.getGrappling()
+             << setw(COL_STAT_WIDTH) << f.getDefense()
+             << setw(COL_WIN_PCT_WIDTH) << fixed << setprecision(PERCENT_DECIMALS) << f.getWinPercentage()
              << f.getWins() << "-" << f.getLosses() << endl;
     }
     cout << endl;
@@ -192,9 +182,9 @@ void GameManager::displayRankings() const {
     cout << endl << "===== FIGHTER RANKINGS =====" << endl;
     for (int i = 0; i < static_cast<int>(ranked.size()); i++) {
         const Fighter* f = ranked[i];
-        cout << (i + 1) << ". " << left << setw(20) << f->getName()
+        cout << (i + 1) << ". " << left << setw(COL_NAME_WIDTH) << f->getName()
              << f->getWins() << "-" << f->getLosses()
-             << " (" << fixed << setprecision(2) << f->getWinPercentage() << "%)" << endl;
+             << " (" << fixed << setprecision(PERCENT_DECIMALS) << f->getWinPercentage() << "%)" << endl;
     }
 }
 
@@ -273,8 +263,7 @@ void GameManager::runFight() {
 void GameManager::handleSaveGame() const {
     string filePath = promptFilePath("save");
     if (SaveManager::saveGame(filePath, fighters_, fightHistory_)) {
-        cout << "Game successfully saved to: "
-             << filesystem::absolute(filePath).string() << endl;
+        cout << "Game successfully saved to: " << SaveManager::getAbsolutePath(filePath) << endl;
     } else {
         cout << "Error: Could not save game to " << filePath << "." << endl;
     }
@@ -283,11 +272,9 @@ void GameManager::handleSaveGame() const {
 void GameManager::handleLoadGame() {
     string filePath = promptFilePath("load");
     if (SaveManager::loadSaveFile(filePath, fighters_, fightHistory_)) {
-        cout << "Game successfully loaded from: "
-             << filesystem::absolute(filePath).string() << endl;
+        cout << "Game successfully loaded from: " << SaveManager::getAbsolutePath(filePath) << endl;
     } else {
-        cout << "Error: Could not load " << filePath
-             << " (file missing or corrupted). Current data kept." << endl;
+        cout << "Error: Could not load " << filePath << " (file missing or corrupted). Current data kept." << endl;
     }
 }
 

@@ -2,14 +2,13 @@
 // Created by randolphb on 11/4/2026.
 //
 
-#include <iostream>
 #include "Fighter.h"
 using namespace std;
 
 // ONE Constructor (DEFAULT parameter Values in header file)
 Fighter::Fighter(const std::string& name, int striking, int grappling, int defense, int wins, int losses)
     : name_{name}, striking_{striking}, grappling_{grappling},
-      defense_{defense}, stamina_{100}, health_{100},
+      defense_{defense}, stamina_{DEFAULT_ATTR}, health_{DEFAULT_ATTR},
       wins_{wins}, losses_{losses}
 {}
 
@@ -95,8 +94,8 @@ void Fighter::recoverStamina(int amount) {
         stamina_ += amount;
     }
     // Prevent recovery above full stamina.
-    if (stamina_ > 100) {
-        stamina_ = 100;
+    if (stamina_ > DEFAULT_ATTR) {
+        stamina_ = DEFAULT_ATTR;
     }
 }
 
@@ -133,6 +132,6 @@ double Fighter::getWinPercentage() const {
         return 0.0;
     }
     // Convert to double before division to preserve fractional results.
-    double winsPercentage = (static_cast<double>(wins_) / (wins_ + losses_)) * 100;
+    double winsPercentage = (static_cast<double>(wins_) / (wins_ + losses_)) * DEFAULT_ATTR;
     return winsPercentage;
 }

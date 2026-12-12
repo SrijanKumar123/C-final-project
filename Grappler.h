@@ -23,9 +23,9 @@ public:
      * @param losses Initial number of losses.
      */
     explicit Grappler(const std::string& name,
-                 int striking  = 100,
-                 int grappling = 100,
-                 int defense   = 100,
+                 int striking  = DEFAULT_ATTR,
+                 int grappling = DEFAULT_ATTR,
+                 int defense   = DEFAULT_ATTR,
                  int wins      = 0,
                  int losses    = 0);
 
@@ -50,5 +50,6 @@ private:
     int grapplingDamage;
     /// Strike chance for this fighter type.
     static constexpr int GRAPPLER_STRIKE_CHANCE = 60;
+    static constexpr int DEFAULT_ATTR = 100;
 };
 #endif //C_FINAL_PROJECT_GRAPPLER_H

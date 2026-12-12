@@ -1,12 +1,11 @@
+/**
+ * Tests for all Saving / Loading functionality. We wanted to test it with the mindset of a faulty I/O user.
+ */
+
 #include <iostream>
-#include <cassert>
-
-using namespace std;
-
 #include <cassert>
 #include <filesystem>
 #include <fstream>
-#include <iostream>
 #include <memory>
 #include <string>
 #include <vector>

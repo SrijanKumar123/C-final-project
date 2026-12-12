@@ -15,6 +15,7 @@ class Fighter {
 private:
     /// Default strike chance (80).
     static constexpr int DEFAULT_STRIKE_CHANCE = 80;
+    static constexpr int DEFAULT_ATTR = 100;
 
     /// Fighter name.
     string name_;
@@ -43,9 +44,9 @@ public:
      * @param losses Initial number of losses.
      */
     explicit Fighter(const string& name,
-                 int striking  = 100,
-                 int grappling = 100,
-                 int defense = 100,
+                 int striking  = DEFAULT_ATTR,
+                 int grappling = DEFAULT_ATTR,
+                 int defense = DEFAULT_ATTR,
                  int wins = 0,
                  int losses = 0);
     /**

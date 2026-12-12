@@ -25,8 +25,6 @@ add_executable(C_final_project
 add_executable(FighterTests
         tests/FighterTests.cpp
         Fighter.cpp
-        Striker.cpp
-        Grappler.cpp
 )
 
 add_executable(StrikerTests

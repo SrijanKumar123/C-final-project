@@ -1,5 +1,4 @@
 #include "Fight.h"
-#include <iostream>
 
 // Constructor
 Fight::Fight(int fighter1Id, int fighter2Id) :

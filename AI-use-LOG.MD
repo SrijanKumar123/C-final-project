@@ -1,6 +1,0 @@
-# **AI USE LOG**
-## Use Cases:
-
-- getline() ...
-- test files start and assert ...
-- 
