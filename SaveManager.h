@@ -29,6 +29,7 @@ public:
     static string getAbsolutePath(const string& filePath);
 
 private:
+    // CONST vars
     static constexpr char DELIMITER = '|';
     static constexpr int MIN_STAT = 1;
     static constexpr int MAX_STAT = 100;
@@ -54,11 +55,13 @@ private:
     static constexpr int RESULT_INDEX = 4;
     static constexpr int FIGHT_FIELD_COUNT = 5;
 
+    // OUTPUT keys
     inline static const string FIGHTERS_HEADER = "[FIGHTERS]";
     inline static const string HISTORY_HEADER = "[HISTORY]";
     inline static const string DEFAULT_EXTENSION = ".txt";
     inline static const string INVALID_FILENAME_CHARS = "<>:\"/\\|?*";
 
+    // HELPERS
     static vector<string> splitLine(const string& line, char delimiter);
     static bool isValidStat(int stat);
     static bool isValidFighterId(int id, int fighterCount);

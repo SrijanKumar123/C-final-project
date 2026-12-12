@@ -3,12 +3,12 @@
  * Josiah M
  */
 
-#include "GameManager.h"
-
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
 
+#include "GameManager.h"
+#include "FightSimulator.h"
 #include "Grappler.h"
 #include "SaveManager.h"
 #include "Striker.h"
@@ -16,13 +16,15 @@
 using namespace std;
 
 /**
- *
+ * Create game instance to run UFC game and load preloaded Fighter roster!
  */
 GameManager::GameManager() {
     loadDefaultRoster();
 }
 
-// runs UFC Game
+/**
+ * Runs UFC Game menu loop until graceful exit through manager instance.
+ */
 void GameManager::run() {
     cout << "WELCOME to UFC Fight Simulator!" << endl;
 
@@ -33,9 +35,12 @@ void GameManager::run() {
     }
 }
 
-//// yes we are aware of the Magic Numbers here. We found it justified due to the mass amount of detail in the loaded
-///component fo the game.  This is a limitation that will hopefully be reworked in a FUTURE Addition
-///(hopefully CSV easy import/export functionality).
+/**
+ * Loads Preset Fighter we designed into oru availabel roster!
+ * Yes we are aware of the Magic Numbers here. We found it justified due to the mass amount of detail in the loaded
+ * component for the game. This is a limitation that will hopefully be reworked in a FUTURE Addition
+ * (hopefully CSV easy import/export functionality).
+ */
 void GameManager::loadDefaultRoster() {
     fighters_.clear();
     fighters_.push_back(make_unique<Striker>("Alex Pereira", 95, 90, 89));
@@ -48,6 +53,13 @@ void GameManager::loadDefaultRoster() {
     fighters_.push_back(make_unique<Grappler>("Islam Makhachev", 85, 98, 95));
 }
 
+/**
+ * Universal method to get valid choice from user.
+ * @param prompt Output word prompt
+ * @param minVal min int
+ * @param maxVal max int
+ * @return VALID int chosen
+ */
 int GameManager::getValidNumber(const string& prompt, int minVal, int maxVal) {
     int value = 0;
     bool valid = false;
@@ -86,6 +98,12 @@ int GameManager::getValidNumber(const string& prompt, int minVal, int maxVal) {
     return value;
 }
 
+/**
+ * Uses Save Manager static helpers to get valid fromatted file path from user.
+ * Otherwise will default to preset SAVE FILE .txt path we set.
+ * @param action SAVE or LOAD
+ * @return string of File path validated or empty string when invalid path.
+ */
 string GameManager::promptFilePath(const string& action) {
     string filePath;
     bool valid = false;
@@ -112,6 +130,9 @@ string GameManager::promptFilePath(const string& action) {
     return filePath;
 }
 
+/**
+ * Displays available fighters in nice table format.
+ */
 void GameManager::displayFighters() const {
     cout << endl << "===== AVAILABLE FIGHTERS =====" << endl;
     cout << left << setw(COL_INDEX_WIDTH) << "#"
@@ -138,6 +159,9 @@ void GameManager::displayFighters() const {
     cout << endl;
 }
 
+/**
+ * Displays fight history with Fighters, winner, result, and round!
+ */
 void GameManager::displayFightHistory() const {
     cout << endl << "===== FIGHT HISTORY =====" << endl;
 
@@ -160,6 +184,12 @@ void GameManager::displayFightHistory() const {
     }
 }
 
+/**
+ * Used by std::sort to order fighter rankings by Win-Loss records.
+ * @param a Fighter ptr
+ * @param b other Fighter ptr to compare
+ * @return bool of comparisons below
+ */
 bool GameManager::compareByRecord(const Fighter* a, const Fighter* b) {
     if (a->getWins() != b->getWins()) {
         return a->getWins() > b->getWins();       // More wins ranks higher
@@ -170,6 +200,9 @@ bool GameManager::compareByRecord(const Fighter* a, const Fighter* b) {
     return a->getName() < b->getName();           // Alphabetical tie-breaker
 }
 
+/**
+ * Display rankings of sorted Fighters by record^.
+ */
 void GameManager::displayRankings() const {
     // Sort raw pointers in a temporary list so original fighter IDs stay intact
     vector<const Fighter*> ranked;
@@ -177,10 +210,10 @@ void GameManager::displayRankings() const {
         ranked.push_back(fighter.get());
     }
 
-    sort(ranked.begin(), ranked.end(), compareByRecord);
+    sort(ranked.begin(), ranked.end(), compareByRecord); // std::sort using comperator above
 
     cout << endl << "===== FIGHTER RANKINGS =====" << endl;
-    for (int i = 0; i < static_cast<int>(ranked.size()); i++) {
+    for (int i = 0; i < ranked.size(); i++) {
         const Fighter* f = ranked[i];
         cout << (i + 1) << ". " << left << setw(COL_NAME_WIDTH) << f->getName()
              << f->getWins() << "-" << f->getLosses()
@@ -188,9 +221,13 @@ void GameManager::displayRankings() const {
     }
 }
 
+/**
+ * Select two different Fighters for simulation fight.
+ * @return pair of int ID# of two fighters chosen (not the same)
+ */
 pair<int, int> GameManager::selectFighters() const {
     displayFighters();
-    int rosterSize = static_cast<int>(fighters_.size());
+    int rosterSize = fighters_.size();
 
     while (true) {
         int choice1 = getValidNumber("Select Fighter 1: ", 1, rosterSize);
@@ -210,6 +247,10 @@ pair<int, int> GameManager::selectFighters() const {
     }
 }
 
+/**
+ * 3 or 5 rounds
+ * @return int of rounds
+ */
 int GameManager::selectRounds() {
     while (true) {
         int rounds = getValidNumber("Select fight length (3 or 5 rounds): ",
@@ -222,6 +263,9 @@ int GameManager::selectRounds() {
     }
 }
 
+/**
+ * Simulates fight via Fight Simulator between two fighters.
+ */
 void GameManager::runFight() {
     if (static_cast<int>(fighters_.size()) < MIN_FIGHTERS_TO_FIGHT) {
         cout << "Need at least " << MIN_FIGHTERS_TO_FIGHT
@@ -260,6 +304,9 @@ void GameManager::runFight() {
          << secondFighter.getName() << " (" << secondFighter.getWins() << "-" << secondFighter.getLosses() << ")" << endl;
 }
 
+/**
+ * Save game out to file.
+ */
 void GameManager::handleSaveGame() const {
     string filePath = promptFilePath("save");
     if (SaveManager::saveGame(filePath, fighters_, fightHistory_)) {
@@ -268,7 +315,9 @@ void GameManager::handleSaveGame() const {
         cout << "Error: Could not save game to " << filePath << "." << endl;
     }
 }
-
+/**
+ * Import saved game for .txt file.
+ */
 void GameManager::handleLoadGame() {
     string filePath = promptFilePath("load");
     if (SaveManager::loadSaveFile(filePath, fighters_, fightHistory_)) {
@@ -278,6 +327,10 @@ void GameManager::handleLoadGame() {
     }
 }
 
+/**
+ * Get choice.
+ * @return int of valid menu option
+ */
 int GameManager::getMenuChoice() {
     const string MENU = "===== UFC FIGHT SIMULATOR MENU =====\n"
                         "1. View Available Fighters\n"
@@ -292,6 +345,11 @@ int GameManager::getMenuChoice() {
     return getValidNumber("Choose an option (1-7): ", MIN_MENU_OPTION, MAX_MENU_OPTION);
 }
 
+/**
+ * Determines where to route user from loop!
+ * @param choice int of user input
+ * @return True to keep running menu loop, False when to STOP/QUIT game loop
+ */
 bool GameManager::handleMenuChoice(int choice) {
     switch (choice) {
         case 1:

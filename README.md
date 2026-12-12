@@ -166,6 +166,6 @@ All checked runs exited cleanly with ZERO memory leaks and ZERO memory errors.
 |------|--------------|-----------------|
 | Srijan | ChatGPT | Understand unfamiliar C++ concepts, troubleshoot compilation errors, develop unit tests (via `<cassert>`), and improve project documentation. |
 | Ben | ChatGPT | Code documentation, writing test cases, and explaining concepts that I was unfamiliar with. |
-| Josiah | Gemini | Prompted while troubleshooting I/O issues with `cin >>`. Migrated input to `getline()` instead, which solved the input issues I found while manually testing. Also needed to find the best way to work with file paths, leading to `<filesystem>` library use. Assisted with setting up WSL to run AddressSanitizer and Valgrind for memory diagnostics, and ran a final sweep to identify magic numbers and dead code. |
+| Josiah | Gemini | Prompted while troubleshooting I/O issues with `cin >>`. Migrated input to `getline()` instead, which solved the input issues I found while manually testing. Also needed to find the best way to work with file paths, leading to `<filesystem>` library use. |
 
 Notice we each experimented with different generative tools/models to enhance our knowledge acquisition of C++. This helped in the specific scenarios we listed above.
